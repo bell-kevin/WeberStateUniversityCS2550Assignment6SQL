@@ -24,6 +24,28 @@ ORDER BY
     city;
     
 --Problem #2
+SELECT
+    students.studentid,
+    students.firstname,
+    students.lastname,
+    COUNT(courses.courseid) AS numcourses
+FROM
+         students
+    JOIN registration ON students.studentid = registration.studentid
+    JOIN sections ON registration.sectionid = sections.sectionid
+    JOIN courses ON sections.courseid = courses.courseid
+WHERE
+    courses.subjectcode = 'CS'
+GROUP BY
+    students.studentid,
+    students.firstname,
+    students.lastname
+HAVING
+    COUNT(courses.courseid) >= 10
+ORDER BY
+    COUNT(courses.courseid) DESC,
+    students.lastname,
+    students.firstname;
 
 --Problem #3
 
