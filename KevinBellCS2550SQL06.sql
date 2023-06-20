@@ -64,6 +64,25 @@ ORDER BY
     location.building;
 
 --Problem #4
+SELECT
+    students.firstname,
+    students.lastname,
+    COUNT(registration.sectionid) AS numsections
+FROM
+         students
+    JOIN registration ON students.studentid = registration.studentid
+    JOIN sections ON registration.sectionid = sections.sectionid
+WHERE
+    students.admissiondate >= TO_DATE('2020-06-15', 'YYYY-MM-DD')
+GROUP BY
+    students.firstname,
+    students.lastname
+HAVING
+    COUNT(registration.sectionid) > 10
+ORDER BY
+    numsections DESC,
+    students.lastname,
+    students.firstname;
 
 --Problem #5
 
