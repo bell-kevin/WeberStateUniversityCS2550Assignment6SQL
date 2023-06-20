@@ -195,3 +195,23 @@ ORDER BY
     COUNT(registration.sectionid);
 
 --Problem #10
+SELECT
+    p.firstname,
+    p.lastname,
+    COUNT(st.studentid) AS numstudents
+FROM
+         professor p
+    JOIN sections     s ON p.professorid = s.professorid
+    JOIN registration r ON s.sectionid = r.sectionid
+    JOIN students     st ON r.studentid = st.studentid
+WHERE
+    st.admissiondate BETWEEN TO_DATE('2020-01-01 00:01:00', 'YYYY-MM-DD HH24:MI:SS') AND TO_DATE('2020-12-31 23:59:00', 'YYYY-MM-DD HH24:MI:SS'
+    )
+GROUP BY
+    p.firstname,
+    p.lastname
+HAVING
+    COUNT(st.studentid) >= 5
+ORDER BY
+    p.lastname,
+    p.firstname;
