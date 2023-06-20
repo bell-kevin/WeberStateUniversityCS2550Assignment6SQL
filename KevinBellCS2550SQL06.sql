@@ -106,6 +106,23 @@ ORDER BY
     numstudents;
 
 --Problem #6
+SELECT
+    professor.city,
+    professor.state,
+    professor.zip,
+    COUNT(sections.sectionid) AS numsections
+FROM
+         professor
+    JOIN sections ON professor.professorid = sections.professorid
+GROUP BY
+    professor.city,
+    professor.state,
+    professor.zip
+HAVING
+    COUNT(sections.sectionid) >= 25
+ORDER BY
+    numsections,
+    professor.zip;
 
 --Problem #7
 
