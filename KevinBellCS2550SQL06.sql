@@ -48,6 +48,20 @@ ORDER BY
     students.firstname;
 
 --Problem #3
+SELECT
+    location.building AS build,
+    COUNT(*)          AS numsections
+FROM
+         location
+    JOIN sections ON location.locationid = sections.locationid
+WHERE
+    location.building != 'OL'
+GROUP BY
+    location.building
+HAVING
+    COUNT(*) >= 50
+ORDER BY
+    location.building;
 
 --Problem #4
 
