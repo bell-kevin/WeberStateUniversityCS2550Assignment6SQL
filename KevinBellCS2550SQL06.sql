@@ -154,6 +154,25 @@ ORDER BY
     numprofessors;
 
 --Problem #8
+SELECT
+    courses.subjectcode        AS subj,
+    courses.coursenumber       AS cours,
+    courses.subjectdescription AS subdescription,
+    COUNT(sections.sectionid)  AS numsections
+FROM
+         courses
+    JOIN sections ON courses.courseid = sections.courseid
+WHERE
+    courses.subjectdescription IN ( 'Computer Science', 'Web and User Experience' )
+GROUP BY
+    courses.subjectcode,
+    courses.coursenumber,
+    courses.subjectdescription
+HAVING
+    COUNT(sections.sectionid) > 3
+ORDER BY
+    courses.subjectdescription,
+    courses.coursenumber;
 
 --Problem #9
 
