@@ -85,6 +85,25 @@ ORDER BY
     students.firstname;
 
 --Problem #5
+SELECT
+    location.building,
+    location.room,
+    COUNT(registration.studentid) AS numstudents
+FROM
+         location
+    JOIN sections ON location.locationid = sections.locationid
+    JOIN registration ON sections.sectionid = registration.sectionid
+WHERE
+    location.building != 'OL'
+GROUP BY
+    location.building,
+    location.room
+HAVING
+    COUNT(registration.studentid) >= 50
+ORDER BY
+    location.building,
+    location.room,
+    numstudents;
 
 --Problem #6
 
