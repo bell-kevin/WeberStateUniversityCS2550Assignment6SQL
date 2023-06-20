@@ -175,5 +175,23 @@ ORDER BY
     courses.coursenumber;
 
 --Problem #9
+SELECT
+    students.city                 AS "CITY",
+    students.state                AS "ST",
+    to_char(SUM(students.tuitionbalance),
+            '$999,999.99')        AS "TOTALBAL",
+    COUNT(registration.sectionid) AS "NUMSections"
+FROM
+         students
+    JOIN registration ON students.studentid = registration.studentid
+GROUP BY
+    students.city,
+    students.state
+HAVING SUM(students.tuitionbalance) >= 200000
+       AND SUM(students.tuitionbalance) < 1000000
+       AND COUNT(registration.sectionid) > 55
+ORDER BY
+    SUM(students.tuitionbalance),
+    COUNT(registration.sectionid);
 
 --Problem #10
