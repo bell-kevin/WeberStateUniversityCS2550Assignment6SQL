@@ -194,7 +194,7 @@ FROM
     JOIN registration r ON s.sectionid = r.sectionid
     JOIN students     st ON r.studentid = st.studentid
 WHERE
-    st.admissiondate BETWEEN TO_DATE('2020-01-01 00:01:00', 'YYYY-MM-DD HH24:MI:SS') AND TO_DATE('2020-12-31 23:59:00', 'YYYY-MM-DD HH24:MI:SS'
+    to_char(st.admissiondate, 'YYYY') = '2020'
     )
 GROUP BY
     p.firstname,
