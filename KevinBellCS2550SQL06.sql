@@ -195,7 +195,6 @@ FROM
     JOIN students     st ON r.studentid = st.studentid
 WHERE
     to_char(st.admissiondate, 'YYYY') = '2020'
-    )
 GROUP BY
     p.firstname,
     p.lastname
