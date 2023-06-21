@@ -125,33 +125,22 @@ ORDER BY
     professor.zip;
 
 --Problem #7
---this may be wrong
 SELECT
     city,
-    st,
-    numprofessors,
-    earliesthiredate
+    state                           AS st,
+    COUNT(professorid)              AS numprofessors,
+    to_char(MIN(professor.hiredate),
+            'YYYY Mon DD HH:MI AM') AS earliesthiredate
 FROM
-    (
-        SELECT
-            professor.city                  AS city,
-            professor.state                 AS st,
-            COUNT(*)                        AS numprofessors,
-            to_char(MIN(professor.hiredate),
-                    'YYYY Mon DD HH:MI AM') AS earliesthiredate,
-            to_char(MIN(professor.hiredate),
-                    'YYYY MM DD HH:MI AM')  AS sortdate
-        FROM
-            professor
-        GROUP BY
-            professor.city,
-            professor.state
-        HAVING
-            COUNT(*) > 20
-    )
+    professor
+GROUP BY
+    professor.city,
+    professor.state
+HAVING
+    COUNT(professorid) > 20
 ORDER BY
-    sortdate,
-    numprofessors;
+    MIN(hiredate),
+    numprofessors DESC;
 
 --Problem #8
 SELECT
